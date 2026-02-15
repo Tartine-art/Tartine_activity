@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mot de passe</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 14px;
+      color: #6c757d;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 12px;
+      font-size: 16px;
+      width: 80%;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    button:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .correct { background: #d4edda; color: #155724; }
+    .wrong { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+  <h2>Quel est le code secret ?</h2>
+  <p><em>Indice : Trouvez le mot de passe grâce au chiffre que vous avez trouvez.</em></p>
+  <input type="text" id="reponse" placeholder="Entrez le code..." autocomplete="off">
+  <button id="btnValider" onclick="verifier()">Valider</button>
+  <div id="result"></div>
+
+  <audio id="sonCorrect" src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" preload="auto"></audio>
+  <audio id="sonWrong" src="https://www.soundjay.com/button/sounds/button-13.mp3" preload="auto"></audio>
+
+  <script>
+    const motDePasse = "13022009"; // 
+    const secretRevele = "salle de bain"; // 
+	 <p>
+    Sous la <strong>b</strong>elle <strong>a</strong>ube, <strong>l</strong>es <strong>e</strong>nfants <strong>d</strong>éjeunent <strong>a</strong>u <strong>i</strong>ntérieur, <strong>n</strong>on loin de la <strong>l</strong>avande <strong>e</strong>t du soleil.
+  </p>
+       let jeuTermine = false;
+
+    function verifier() {
+      if (jeuTermine) return;
+
+      const reponse = document.getElementById('reponse').value.trim();
+      const resultDiv = document.getElementById('result');
+      const sonCorrect = document.getElementById('sonCorrect');
+      const sonWrong = document.getElementById('sonWrong');
+      const btnValider = document.getElementById('btnValider');
+
+      if (reponse === motDePasse) {
+        resultDiv.textContent = `🎉 Félicitations ! Vous avez trouvé le code !\n\n🔐 Le secret révélé : **${secretRevele}**\n\n🔑 Votre code secret : ${codeSecret}`;
+        resultDiv.className = 'correct';
+        sonCorrect.play().catch(e => console.log("Son bloqué par le navigateur"));
+
+        btnValider.disabled = true;
+        document.getElementById('reponse').disabled = true;
+        jeuTermine = true;
+
+      } else {
+        resultDiv.textContent = '❌ Zut, dommage, ce n’est pas ça.';
+        resultDiv.className = 'wrong';
+        sonWrong.play().catch(e => console.log("Son bloqué par le navigateur"));
+      }
+
+      setTimeout(() => {
+        if (!jeuTermine) {
+          document.getElementById('reponse').value = '';
+          resultDiv.textContent = '';
+          resultDiv.className = '';
+        }
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
